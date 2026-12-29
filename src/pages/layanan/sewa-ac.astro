@@ -4,9 +4,10 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import ServiceDetail from '../../components/ServiceDetail.astro';
 import { services } from '../../data/site.js';
+import { serviceSchema } from '../../data/schema.js';
 const s = services.find((x) => x.slug === 'sewa-ac');
 ---
-<Layout title="Sewa / Rental AC Mojokerto | CV Ayub Podo Rukun" description={s.tagline}>
+<Layout title={s.seoTitle} description={s.seoDesc} image={s.photo} schema={serviceSchema(s)}>
   <Header />
   <main>
     <ServiceDetail service={s} />

@@ -1,0 +1,99 @@
+---
+import { breadcrumbSchema } from '../../data/schema.js';
+import { foto } from '../../data/foto.js';
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import PostCard from '../../components/PostCard.astro';
+import { site, services, waSales } from '../../data/site.js';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog')).sort((a, b) => b.data.date - a.data.date);
+  return posts.map((post) => {
+    // Artikel dengan layanan yang sama didahulukan
+    const others = posts.filter((p) => p.slug !== post.slug);
+    const same = others.filter((p) => p.data.service === post.data.service);
+    const related = [...new Set([...same, ...others])].slice(0, 3);
+    return { params: { slug: post.slug }, props: { post, related } };
+  });
+}
+const { post, related } = Astro.props;
+const { title, description, date, image, imageAlt } = post.data;
+const { Content, headings } = await post.render();
+const service = services.find((s) => s.slug === post.data.service);
+const toc = headings.filter((h) => h.depth === 2);
+// Google memotong judul di sekitar 60 huruf: nama perusahaan hanya ditambahkan kalau muat
+const longTitle = `${title} | ${site.name}`;
+const pageTitle = longTitle.length <= 60 ? longTitle : title;
+const isoDate = date.toISOString().slice(0, 10);
+const waAsk = waSales(`Halo CV Ayub Podo Rukun, saya membaca artikel "${title}" dan ingin bertanya.`);
+const abs = (path) => new URL(path, Astro.site).href;
+const business = { '@id': abs('/') + '#business' };
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: title,
+    description,
+    image: abs(image),
+    datePublished: isoDate,
+    inLanguage: 'id',
+    mainEntityOfPage: abs(Astro.url.pathname),
+    author: { '@type': 'Organization', name: site.name, url: abs('/') },
+    publisher: business,
+  },
+  breadcrumbSchema([['Beranda', '/'], ['Blog', '/blog/'], [title, Astro.url.pathname]]),
+];
+---
+<Layout title={pageTitle} {description} {image} ogType="article" {schema}>
+  <Header />
+  <main>
+    <article>
+      <div class="hero svc-hero post-hero">
+        <div class="hero-copy">
+          <div>
+            <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Beranda</a> / <a href="/blog">Blog</a></nav>
+            <h1>{title}</h1>
+          </div>
+          <div>
+            <p class="sub">{description}</p>
+            <p class="post-meta">{site.name}, <time datetime={isoDate}>{date.toLocaleDateString('id-ID', { dateStyle: 'long', timeZone: 'UTC' })}</time></p>
+          </div>
+        </div>
+        <div class="hero-ph">
+          <div class="hero-bg" data-parallax><img {...foto(image, '(max-width:860px) 90vw, 85vw')} alt={imageAlt} fetchpriority="high" /></div>
+        </div>
+      </div>
+      <div class="hero-fade" aria-hidden="true"></div>
+      <div class="wrap post-body">
+        <aside class="post-side">
+          <nav class="toc" aria-labelledby="toc-title">
+            <h2 id="toc-title">Isi artikel</h2>
+            <ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+          </nav>
+          <div class="post-ask">
+            <p>Masih bingung? Tanya langsung ke teknisi kami.</p>
+            <a class="btn btn-light" href={waAsk} target="_blank" rel="noopener">Tanya teknisi</a>
+          </div>
+        </aside>
+        <div class="prose"><Content /></div>
+      </div>
+    </article>
+    <div class="wrap">
+      <div class="svc-cta">
+        <h2>{service.title}</h2>
+        <p>{service.tagline}</p>
+        <div class="actions">
+          <a class="btn btn-light" href={waAsk} target="_blank" rel="noopener">Chat WhatsApp</a>
+          <a class="btn btn-outline" href={`/layanan/${service.slug}`}>Lihat layanan</a>
+        </div>
+      </div>
+    </div>
+    <section class="wrap section" style="padding-bottom:0">
+      <h2 class="post-more">Artikel lainnya</h2>
+      <div class="post-grid">{related.map((p) => <PostCard post={p} />)}</div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

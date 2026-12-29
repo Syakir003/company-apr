@@ -1,22 +1,20 @@
 ---
 import { steps } from '../data/site.js';
 ---
-<section class="wrap section" style="padding-top:24px">
-  <div class="sec-head" style="margin-bottom:50px" data-reveal>
-    <div>
-      <div class="eyebrow"><span class="tick"></span><span class="mono">Proses Kerja</span></div>
-      <h2>Empat langkah menuju AC yang andal.</h2>
+<section class="wrap section" data-spy="kontak">
+  <div class="split">
+    <div data-reveal>
+      <h2>Empat langkah menuju AC yang andal</h2>
+      <p class="lead">Alur kerja terstruktur supaya layanan cepat, tepat waktu, dan transparan.</p>
     </div>
-    <div class="right"><p>Alur kerja terstruktur memastikan layanan berjalan cepat, tepat waktu, dan transparan.</p></div>
-  </div>
-  <div class="steps" data-reveal-group>
-    {steps.map(s => (
-      <div class="step">
-        <div class="bar"><span class="d"></span><span class="l"></span></div>
-        <div class="n">{s.n}</div>
-        <h3>{s.title}</h3>
-        <p>{s.desc}</p>
-      </div>
-    ))}
+    <ol class="steps" data-reveal-group>
+      {steps.map((s, i) => (
+        <li>
+          <b>{i + 1}</b>
+          <h3>{s.title}</h3>
+          <p>{s.desc}</p>
+        </li>
+      ))}
+    </ol>
   </div>
 </section>

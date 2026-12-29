@@ -1,0 +1,30 @@
+---
+import { foto } from '../../data/foto.js';
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Cta from '../../components/Cta.astro';
+import Footer from '../../components/Footer.astro';
+import PostCard from '../../components/PostCard.astro';
+const posts = (await getCollection('blog')).sort((a, b) => b.data.date - a.data.date);
+---
+<Layout title="Blog: Tips AC untuk Rumah & Industri | CV Ayub Podo Rukun" description="Tips memilih, merawat, dan memperbaiki AC dari teknisi CV Ayub Podo Rukun di Mojokerto, untuk rumah, kantor, dan industri.">
+  <Header />
+  <main>
+    <section class="hero svc-hero">
+      <div class="hero-copy">
+        <h1>Tips AC dari teknisi kami</h1>
+        <p class="sub">Panduan singkat memilih, merawat, dan memperbaiki AC untuk rumah, kantor, dan industri.</p>
+      </div>
+      <div class="hero-ph">
+        <div class="hero-bg" data-parallax><img {...foto('/assets/teknisi1.jpeg', '(max-width:860px) 90vw, 85vw')} alt="Teknisi CV Ayub Podo Rukun memeriksa sistem tata udara di area pabrik" fetchpriority="high" /></div>
+      </div>
+    </section>
+    <div class="hero-fade" aria-hidden="true"></div>
+    <div class="wrap" style="padding-bottom:var(--space-3xl)">
+      <div class="post-grid lead-first">{posts.map((post) => <PostCard post={post} />)}</div>
+    </div>
+    <Cta />
+  </main>
+  <Footer />
+</Layout>

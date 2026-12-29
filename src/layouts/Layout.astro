@@ -1,16 +1,19 @@
 ---
 import '../styles/global.css';
-import { site, services } from '../data/site.js';
+import { site, services, waSales } from '../data/site.js';
 const {
   title = 'Service & Jual AC Mojokerto | CV Ayub Podo Rukun',
-  description = 'Service, jual, sewa & perawatan AC untuk hunian & industri di Mojokerto, Sidoarjo, Jombang & sekitarnya. CV Ayub Podo Rukun sejak 2007. Telp 0822 3388 9990.'
+  description = 'Service, jual, sewa & perawatan AC untuk hunian & industri di Mojokerto, Sidoarjo, Jombang & sekitarnya. CV Ayub Podo Rukun sejak 2007. Telp 0822 3388 9990.',
+  image = '/assets/teknisi1.jpeg',
+  ogType = 'website',
+  schema: pageSchema = [], // JSON-LD tambahan khusus halaman
 } = Astro.props;
-const waLink = `https://wa.me/${site.waNumber}?text=${encodeURIComponent('Halo CV Ayub Podo Rukun, saya ingin bertanya tentang layanan AC.')}`;
+const waLink = waSales('Halo CV Ayub Podo Rukun, saya ingin bertanya tentang layanan AC.');
 
 // --- SEO: URL absolut (ganti domain di astro.config.mjs -> `site`) ---
 const SITE_URL = Astro.site ?? new URL('https://example.com');
 const canonical = new URL(Astro.url.pathname, SITE_URL).href;
-const ogImage = new URL('/assets/teknisi1.jpeg', SITE_URL).href;
+const ogImage = new URL(image, SITE_URL).href;
 const logoUrl = new URL('/assets/logo-apr-trim.png', SITE_URL).href;
 const telIntl = '+62' + site.hp.replace(/\D/g, '').replace(/^0/, '');
 
@@ -20,7 +23,7 @@ const schema = {
   '@type': 'HVACBusiness',
   '@id': SITE_URL.href + '#business',
   name: site.name,
-  image: ogImage,
+  image: new URL('/assets/teknisi1.jpeg', SITE_URL).href,
   logo: logoUrl,
   url: SITE_URL.href,
   telephone: telIntl,
@@ -67,7 +70,7 @@ const schema = {
   <meta name="geo.placename" content="Mojokerto, Jawa Timur" />
   <meta name="geo.position" content="-7.4739045;112.4555979" />
   <meta name="ICBM" content="-7.4739045, 112.4555979" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={ogType} />
   <meta property="og:locale" content="id_ID" />
   <meta property="og:site_name" content={site.name} />
   <meta property="og:title" content={title} />
@@ -79,15 +82,16 @@ const schema = {
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImage} />
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  {pageSchema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&display=swap" rel="stylesheet" />
 </head>
 <body>
   <slot />
 
   <a class="wa" href={waLink} target="_blank" rel="noopener" aria-label="Chat WhatsApp">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.6 5.6.6 11.9c0 2.1.6 4.1 1.6 5.9L.5 23.5l5.8-1.5c1.7 1 3.7 1.5 5.7 1.5 6.3 0 11.4-5.1 11.4-11.4S18.3.5 12 .5zm0 20.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.4.9.9-3.3-.2-.4c-1-1.6-1.5-3.4-1.5-5.3 0-5.2 4.3-9.5 9.6-9.5 5.2 0 9.5 4.3 9.5 9.5s-4.3 9.4-9.5 9.4zm5.5-7.1c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.2-.2.3-.7 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5-.1-.2-.7-1.6-.9-2.2-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.6 5.6.6 11.9c0 2.1.6 4.1 1.6 5.9L.5 23.5l5.8-1.5c1.7 1 3.7 1.5 5.7 1.5 6.3 0 11.4-5.1 11.4-11.4S18.3.5 12 .5zm0 20.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.4.9.9-3.3-.2-.4c-1-1.6-1.5-3.4-1.5-5.3 0-5.2 4.3-9.5 9.6-9.5 5.2 0 9.5 4.3 9.5 9.5s-4.3 9.4-9.5 9.4zm5.5-7.1c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.2-.2.3-.7 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5-.1-.2-.7-1.6-.9-2.2-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
     WhatsApp
   </a>
 
@@ -108,20 +112,15 @@ const schema = {
     burger && burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
     menu && menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
     // Dropdown toggle: klik tombol Layanan buka/tutup sub-menu
-    document.querySelectorAll('.dd-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const dd = btn.closest('.dd');
-        if (!dd) return;
-        const isOpen = dd.classList.contains('open');
-        document.querySelectorAll('.dd.open').forEach(d => d.classList.remove('open'));
-        if (!isOpen) dd.classList.add('open');
-      });
+    const setDd = (dd, open) => {
+      dd.classList.toggle('open', open);
+      dd.querySelector('.dd-btn')?.setAttribute('aria-expanded', String(open));
+    };
+    document.querySelectorAll('.dd').forEach(dd => {
+      dd.querySelector('.dd-btn')?.addEventListener('click', () => setDd(dd, !dd.classList.contains('open')));
+      dd.addEventListener('keydown', (e) => { if (e.key === 'Escape') setDd(dd, false); });
       // Tutup dropdown saat klik di luar
-      btn.addEventListener('keydown', (e) => { if (e.key === 'Escape') btn.closest('.dd')?.classList.remove('open'); });
-    });
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('.dd')) document.querySelectorAll('.dd.open').forEach(d => d.classList.remove('open'));
+      document.addEventListener('click', (e) => { if (!dd.contains(e.target)) setDd(dd, false); });
     });
     scrim && scrim.addEventListener('click', () => setMenu(false));
     document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
@@ -143,28 +142,41 @@ const schema = {
         const id = href.startsWith('/#') ? href.slice(2) : href.slice(1);
         if (id && !linkById.has(id)) linkById.set(id, l);
       });
+      // "Layanan" itu tombol dropdown, bukan link, jadi didaftarkan manual
+      const ddBtn = menu && menu.querySelector('.dd-btn');
+      if (ddBtn) { navLinks.push(ddBtn); linkById.set('layanan', ddBtn); }
+      // Bagian tanpa menu sendiri menunjuk menu terdekat lewat data-spy (lihat Gallery & Process)
+      const galeri = menu && menu.querySelector('a[href="/galeri"]');
+      if (galeri) { navLinks.push(galeri); linkById.set('galeri', galeri); }
       const docTop = el => el.getBoundingClientRect().top + window.scrollY;
-      const spyTargets = [...linkById.keys()]
-        .map(id => document.getElementById(id))
-        .filter(Boolean)
-        .sort((a, b) => docTop(a) - docTop(b));
-      const setActive = (id) => {
-        navLinks.forEach(l => l.classList.remove('active'));
-        const l = linkById.get(id);
-        l && l.classList.add('active');
-      };
+      const spyTargets = [...document.querySelectorAll('[id], [data-spy]')]
+        .map(el => ({ el, id: el.dataset.spy || el.id }))
+        .filter(t => linkById.has(t.id));
+      const setActive = (id) => navLinks.forEach(l => l.classList.toggle('active', l === linkById.get(id)));
+      let jumping = 0; // menu baru diklik: penanda langsung ke tujuan, tidak menyala satu-satu di jalan
       const updateSpy = () => {
-        if (!spyTargets.length) return;
+        if (jumping || !spyTargets.length) return;
         const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
         let current = spyTargets[0];
         if (atBottom) {
           current = spyTargets[spyTargets.length - 1];
         } else {
           const line = window.scrollY + window.innerHeight * 0.45;
-          for (const t of spyTargets) { if (docTop(t) <= line) current = t; }
+          for (const t of spyTargets) { if (docTop(t.el) <= line) current = t; }
         }
         setActive(current.id);
       };
+      const endJump = () => { clearTimeout(jumping); jumping = 0; updateSpy(); };
+      linkById.forEach((l, id) => {
+        if (!l.hash) return; // tombol Layanan dan tautan ke halaman lain
+        l.addEventListener('click', () => {
+          clearTimeout(jumping);
+          setActive(id);
+          jumping = setTimeout(endJump, 1500); // cadangan bila browser tidak punya scrollend
+        });
+      });
+      window.addEventListener('scrollend', () => { if (jumping) endJump(); });
+      ['wheel', 'touchmove'].forEach(e => window.addEventListener(e, () => { if (jumping) endJump(); }, { passive: true }));
       const onScrollSpy = () => updateSpy();
       updateSpy();
       window.addEventListener('scroll', onScrollSpy, { passive: true });
@@ -173,6 +185,11 @@ const schema = {
 
     const onScroll = () => {
       hdr && hdr.classList.toggle('scrolled', window.scrollY > 10);
+      // Selama latar di belakang navbar masih biru (hero sampai tengah gradasinya): kaca biru, teks putih
+      const hero = document.querySelector('.hero');
+      const fade = document.querySelector('.hero-fade');
+      const blueEnd = hero ? hero.getBoundingClientRect().bottom + (fade ? fade.offsetHeight / 2 : 0) : 0;
+      hdr && hdr.classList.toggle('on-hero', blueEnd > 42);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -185,21 +202,11 @@ const schema = {
     lb && lb.addEventListener('click', () => lb.classList.remove('open'));
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && lb) lb.classList.remove('open'); });
 
-    // Dokumentasi — expanding accordion. Tap/click widens the panel; hover (desktop) previews.
-    const docPanels = [...document.querySelectorAll('[data-doc]')];
-    if (docPanels.length) {
-      const activate = (panel) => {
-        docPanels.forEach(p => { p.classList.remove('active'); p.setAttribute('aria-pressed', 'false'); });
-        panel.classList.add('active');
-        panel.setAttribute('aria-pressed', 'true');
-      };
-      docPanels.forEach(panel => {
-        panel.addEventListener('click', () => activate(panel));
-        panel.addEventListener('keydown', e => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(panel); }
-        });
-      });
-    }
+    // Dokumentasi: tombol geser rel foto (tanpa JS tetap bisa digulir)
+    document.querySelectorAll('[data-rail]').forEach((btn) => {
+      const rail = btn.closest('[data-rail-wrap]').querySelector('.rail');
+      btn.addEventListener('click', () => rail.scrollBy({ left: Number(btn.dataset.rail) * rail.clientWidth * 0.7, behavior: 'smooth' }));
+    });
   </script>
 
   <script>
@@ -207,7 +214,8 @@ const schema = {
     import { initHeroTilt } from '../scripts/hero-tilt.js';
     import { initBrandWall } from '../scripts/brand-wall.js';
     import { initHeroSlideshow } from '../scripts/hero-slideshow.js';
-    const start = () => { initReveal(); initHeroTilt(); initBrandWall(); initHeroSlideshow(); };
+    import { initLiquidGlass } from '../scripts/liquid-glass.js';
+    const start = () => { initLiquidGlass(); initReveal(); initHeroTilt(); initBrandWall(); initHeroSlideshow(); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
     else start();
   </script>

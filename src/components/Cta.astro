@@ -1,16 +1,16 @@
 ---
-import { site } from '../data/site.js';
+import { foto } from '../data/foto.js';
+import { site, waSales } from '../data/site.js';
 const tel = `tel:${site.hp.replace(/\s/g, '')}`;
 ---
 <section class="cta-band">
-  <div class="wrap inner" data-reveal-group>
-    <div>
-      <h2>Butuh penjualan, servis, atau perawatan AC?</h2>
-      <p>Hubungi {site.name} untuk penawaran dan jadwal layanan — gratis konsultasi awal.</p>
-    </div>
-    <div class="b">
-      <a class="btn btn-light" href="#kontak">Minta Penawaran</a>
+  <div>
+    <h2>Butuh penjualan, servis, atau perawatan AC?</h2>
+    <p>Hubungi kami untuk penawaran dan jadwal layanan. Konsultasi awal gratis.</p>
+    <div class="actions">
+      <a class="btn btn-light" href={waSales('Halo CV Ayub Podo Rukun, saya ingin minta penawaran AC.')} target="_blank" rel="noopener">Minta penawaran</a>
       <a class="btn btn-outline" href={tel}>{site.hp}</a>
     </div>
   </div>
+  <img {...foto('/assets/unit3.jpeg', '(max-width:860px) 92vw, 58vw')} alt="Dua mobil layanan Ayub AC di depan workshop" loading="lazy" decoding="async" />
 </section>

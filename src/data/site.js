@@ -2,7 +2,7 @@
 export const site = {
   name: "CV Ayub Podo Rukun",
   brand: "AYUB PODO RUKUN",
-  tagline: "SALES · SERVICE · SPAREPART · RENTAL",
+  tagline: "Sales, service, sparepart, dan rental AC",
   established: 2007,
   phone: "(0321) 325831",
   hp: "0822 3388 9990",
@@ -29,39 +29,47 @@ export const site = {
   ],
 };
 
+// Link WhatsApp penjualan dengan pesan awal. Semua tombol penawaran/konsultasi memakai ini.
+export const waSales = (text) =>
+  `https://wa.me/${site.waNumber}?text=${encodeURIComponent(text)}`;
+
 export const nav = [
   { label: "Beranda", href: "/#beranda" },
   { label: "Layanan", href: "/#layanan" },
-  { label: "Galeri", href: "/galeri" },
-  { label: "Brand", href: "/#brand" },
   { label: "Rekanan", href: "/#rekanan" },
+  { label: "Brand", href: "/#brand" },
   { label: "Tentang", href: "/#tentang" },
-  { label: "Kontak", href: "/#kontak" },
+  { label: "Galeri", href: "/galeri" },
+  { label: "Blog", href: "/blog" },
+  { label: "Kontak", href: "#kontak" }, // footer ada di semua halaman
 ];
 
-// Brand AC yang ditangani — logo asli (grayscale, berwarna saat hover).
-// `file` = path logo di public/assets/brands/. `official` = mitra resmi (badge).
-// Bila `file` dikosongkan, sel otomatis fallback ke wordmark teks (`name`).
+// Brand AC yang ditangani — logo asli (warna penuh).
+// `file` = path logo di public/assets/brands/.
 export const brands = [
-  { name: "Daikin", file: "/assets/brands/daikin.png", official: true },
+  { name: "Daikin", file: "/assets/brands/daikin.png" },
+  { name: "Aiwa", file: "/assets/brands/aiwa.svg" },
+  { name: "Gree", file: "/assets/brands/gree.svg" },
   { name: "Panasonic", file: "/assets/brands/panasonic.svg" },
   { name: "Sharp", file: "/assets/brands/sharp.svg" },
-  { name: "Aiwa", file: "/assets/brands/aiwa.svg" },
-  { name: "Gree", file: "/assets/brands/gree.svg", official: true },
   { name: "Midea", file: "/assets/brands/midea.svg" },
   { name: "Modena", file: "/assets/brands/modena.png" },
   { name: "Hisense", file: "/assets/brands/hisense.svg" },
   { name: "Changhong", file: "/assets/brands/changhong.svg" },
   { name: "FLIFE", file: "/assets/brands/flife.png" },
+  { name: "Recoolit", file: "/assets/recoolit.png" }, // mitra pemusnahan freon
 ];
 
 export const services = [
   {
     n: "01",
     slug: "penjualan-ac",
+    h1: "Jual AC & Sparepart di Mojokerto",
+    seoTitle: "Jual AC Mojokerto & Sparepart | CV Ayub Podo Rukun",
+    seoDesc: "Jual AC baru bergaransi resmi di Mojokerto: Daikin, Gree, Panasonic, Sharp, Midea. Sparepart orisinal, antar, dan pasang. Konsultasi gratis via WhatsApp.",
     photo: "/assets/unit5.jpeg",
     title: "Penjualan Unit AC & Sparepart",
-    tagline: "Jual AC baru, sparepart orisinal, dan aksesoris pendukung — harga bersaing, garansi resmi.",
+    tagline: "Jual AC baru, sparepart orisinal, dan aksesoris pendukung. Harga bersaing, garansi resmi.",
     desc: "Penjualan unit AC dan sparepart pendukung untuk rumah tinggal, perkantoran, hingga industri besar.",
     longDesc: "CV Ayub Podo Rukun menyediakan berbagai pilihan unit AC baru dari merek-merek terkemuka seperti Daikin, Panasonic, Sharp, Gree, dan Midea. Kami melayani kebutuhan untuk rumah tinggal, apartemen, perkantoran, ruko, hingga industri besar. Setiap unit AC yang kami jual dilengkapi garansi resmi distributor dan didukung layanan purna jual yang terpercaya.",
     longDesc2: "Selain unit AC, kami juga menyediakan berbagai sparepart dan aksesoris pendukung seperti remote control, pipa tembaga, bracket, kabel listrik, dan refrigeran. Seluruh produk yang kami jual adalah produk orisinal dengan kualitas terjamin. Tim kami siap membantu Anda memilih unit AC yang tepat sesuai kebutuhan dan anggaran.",
@@ -92,9 +100,12 @@ export const services = [
   {
     n: "02",
     slug: "servis-ac",
+    h1: "Service & Perbaikan AC di Mojokerto",
+    seoTitle: "Service AC Mojokerto & Isi Freon | CV Ayub Podo Rukun",
+    seoDesc: "Service AC di Mojokerto: AC tidak dingin, bocor, isi freon, dan bongkar pasang. Teknisi bersertifikat, garansi jasa, survei gratis. Chat WhatsApp sekarang.",
     photo: "/assets/teknisi5.jpeg",
-    title: "Servis & Perbaikan AC",
-    tagline: "Teknisi berpengalaman siap menangani segala kerusakan AC — cepat, tepat, bergaransi.",
+    title: "Service & Perbaikan AC",
+    tagline: "Teknisi berpengalaman siap menangani segala kerusakan AC. Cepat, tepat, bergaransi.",
     desc: "Perbaikan dan servis AC oleh teknisi berpengalaman dengan peralatan kerja lengkap dan penanganan cepat.",
     longDesc: "Kami menangani berbagai jenis kerusakan AC mulai dari masalah ringan seperti AC tidak dingin, bocor, bunyi berisik, hingga kerusakan berat seperti kompresor mati, kebocoran freon, dan kerusakan PCB. Dengan teknisi yang berpengalaman dan bersertifikat, setiap perbaikan dilakukan secara profesional dengan peralatan kerja yang lengkap.",
     longDesc2: "Setiap pekerjaan servis dan perbaikan dilengkapi garansi jasa untuk memberikan ketenangan bagi pelanggan. Kami juga melayani pemasangan AC baru, bongkar pasang, dan relokasi unit AC. Area layanan meliputi Mojokerto, Sidoarjo, Jombang, Gresik, Lamongan, dan Surabaya.",
@@ -126,6 +137,9 @@ export const services = [
   {
     n: "03",
     slug: "perawatan-ac",
+    h1: "Cuci & Perawatan AC di Mojokerto",
+    seoTitle: "Cuci & Perawatan AC Mojokerto | CV Ayub Podo Rukun",
+    seoDesc: "Cuci dan perawatan AC berkala di Mojokerto untuk rumah, kantor, dan pabrik. Jadwal bulanan sampai triwulan, tersedia kontrak maintenance. Konsultasi gratis.",
     photo: "/assets/teknisi7.jpeg",
     title: "Perawatan & Maintenance Berkala",
     tagline: "Jadwal perawatan AC rutin untuk menjaga performa, efisiensi, dan memperpanjang umur unit.",
@@ -160,10 +174,13 @@ export const services = [
   {
     n: "04",
     slug: "sewa-ac",
+    h1: "Sewa AC di Mojokerto",
+    seoTitle: "Sewa AC Mojokerto untuk Acara & Proyek | CV Ayub Podo Rukun",
+    seoDesc: "Sewa AC di Mojokerto untuk acara, proyek, dan kondisi darurat. Mulai 1 hari, sudah termasuk antar, pasang, dan perawatan. Cek ketersediaan via WhatsApp.",
     photo: "/assets/unit7.jpeg",
     title: "Sewa / Rental AC",
-    tagline: "Solusi pendinginan sementara — sewa AC untuk acara, proyek, atau darurat, lengkap dengan instalasi.",
-    desc: "Penyewaan unit AC untuk kebutuhan sementara — acara, proyek, hingga industri — lengkap dengan pemasangan dan perawatan selama masa sewa.",
+    tagline: "Solusi pendinginan sementara: sewa AC untuk acara, proyek, atau darurat, lengkap dengan instalasi.",
+    desc: "Penyewaan unit AC untuk kebutuhan sementara (acara, proyek, hingga industri), lengkap dengan pemasangan dan perawatan selama masa sewa.",
     longDesc: "Butuh AC tambahan untuk acara khusus, meeting, proyek, atau saat AC utama Anda rusak? Layanan rental AC dari CV Ayub Podo Rukun menyediakan unit AC siap pakai dengan pemasangan dan perawatan penuh selama masa sewa. Tersedia berbagai kapasitas unit AC dari split kecil (½–1 PK) hingga unit besar untuk area komersial dan industri.",
     longDesc2: "Setiap unit AC rental dalam kondisi terawat, bersih, dan berfungsi optimal. Tim kami akan melakukan instalasi di lokasi Anda, memastikan unit bekerja dengan baik, dan melakukan perawatan rutin selama masa sewa. Setelah selesai, kami akan membongkar dan mengambil unit tanpa merepotkan Anda.",
     features: [
@@ -283,55 +300,55 @@ export const clients = [
 
 export const gallery = [
   {
-    src: "/assets/service1.jpeg",
+    src: "/assets/service1.jpeg", w: 1920, h: 1440,
     alt: "Armada pengiriman unit AC Ayub AC pada malam hari",
   },
   {
-    src: "/assets/teknisi6.jpeg",
+    src: "/assets/teknisi6.jpeg", w: 1920, h: 1440,
     alt: "Tim teknisi menguji komponen AC di workshop",
   },
   {
-    src: "/assets/unit5.jpeg",
+    src: "/assets/unit5.jpeg", w: 1920, h: 1440,
     alt: "Stok unit AC Gree dan material pipa tembaga",
   },
-  { src: "/assets/teknisi4.jpeg", alt: "Pekerjaan instalasi AC industri" },
-  { src: "/assets/unit3.jpeg", alt: "Armada dan workshop CV Ayub Podo Rukun" },
-  { src: "/assets/teknisi5.jpeg", alt: "Teknisi merawat unit kondensor" },
-  { src: "/assets/unit4.jpeg", alt: "Gudang penyimpanan unit AC Gree" },
+  { src: "/assets/teknisi4.jpeg", w: 1280, h: 960, alt: "Pekerjaan instalasi AC industri" },
+  { src: "/assets/unit3.jpeg", w: 1280, h: 960, alt: "Armada dan workshop CV Ayub Podo Rukun" },
+  { src: "/assets/teknisi5.jpeg", w: 960, h: 1280, alt: "Teknisi merawat unit kondensor" },
+  { src: "/assets/unit4.jpeg", w: 1920, h: 1440, alt: "Gudang penyimpanan unit AC Gree" },
   {
-    src: "/assets/teknisi8.jpeg",
+    src: "/assets/teknisi8.jpeg", w: 1440, h: 1920,
     alt: "Tim teknisi menyiapkan peralatan dan refrigeran",
   },
   {
-    src: "/assets/teknisi2.jpeg",
+    src: "/assets/teknisi2.jpeg", w: 715, h: 960,
     alt: "Teknisi memasang unit AC di gedung bertingkat",
   },
   {
-    src: "/assets/unit2.jpeg",
+    src: "/assets/unit2.jpeg", w: 960, h: 1280,
     alt: "Pengiriman unit AC Gree dengan armada Ayub AC",
   },
   {
-    src: "/assets/teknisi3.jpeg",
+    src: "/assets/teknisi3.jpeg", w: 589, h: 1280,
     alt: "Teknisi mengelas pipa tembaga pada kompresor",
   },
   {
-    src: "/assets/unit1.jpeg",
+    src: "/assets/unit1.jpeg", w: 1280, h: 960,
     alt: "Armada Ayub AC mengirim unit AC ke lokasi",
   },
   {
-    src: "/assets/teknisi7.jpeg",
+    src: "/assets/teknisi7.jpeg", w: 1920, h: 1739,
     alt: "Teknisi mengisi refrigeran dengan manifold gauge",
   },
   {
-    src: "/assets/unit6.jpeg",
+    src: "/assets/unit6.jpeg", w: 1920, h: 1440,
     alt: "Unit AC Gree siap dipasang di lokasi proyek",
   },
   {
-    src: "/assets/teknisi1.jpeg",
+    src: "/assets/teknisi1.jpeg", w: 1280, h: 960,
     alt: "Teknisi service AC industri CV Ayub Podo Rukun di Mojokerto",
   },
   {
-    src: "/assets/unit7.jpeg",
+    src: "/assets/unit7.jpeg", w: 1920, h: 1440,
     alt: "Unit AC split ukuran besar untuk area komersial",
   },
 ];
@@ -343,35 +360,36 @@ export const certificates = [
     img: "/assets/certificates/daikin-2026.png",
     file: "sertifikat Daikin - Ayub - 2026.pdf",
     title: "Mitra Resmi Daikin",
-    issuer: "Authorized Service Dealer · 2026",
-    cat: "Kemitraan",
+    issuer: "Authorized Service Dealer, 2026",
   },
   {
     img: "/assets/certificates/gree-2023.png",
     file: "Sertifikat Gree 2023.pdf",
     title: "Mitra Resmi Gree",
-    issuer: "Authorized Service Center · 2023",
-    cat: "Kemitraan",
+    issuer: "Authorized Service Center, 2023",
+  },
+  {
+    img: "/assets/certificates/aiwa-2026.png",
+    file: "Sertifikat Aiwa ASC 2026-2027.pdf",
+    title: "Mitra Resmi Aiwa",
+    issuer: "Authorized Service Center, 2026–2027",
   },
   {
     img: "/assets/certificates/k3.png",
     file: "Sertifikat K3 Ayub.pdf",
     title: "Sertifikat K3",
-    issuer: "Kemnaker RI · 2023",
-    cat: "Kompetensi",
+    issuer: "Kemnaker RI, 2023",
   },
   {
     img: "/assets/certificates/rucika.png",
     file: "Sertifikat Penghargaan Rucika.pdf",
     title: "Penghargaan Keselamatan Kerja",
     issuer: "PT Wahana Duta Jaya Rucika",
-    cat: "Penghargaan",
   },
   {
     img: "/assets/certificates/bpjs.png",
     file: "Sertifikat BPJS Kesehatan.pdf",
     title: "Kepesertaan BPJS Kesehatan 100%",
-    issuer: "BPJS Kesehatan · 2025–2026",
-    cat: "Kepatuhan",
+    issuer: "BPJS Kesehatan, 2025–2026",
   },
 ];

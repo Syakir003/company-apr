@@ -1,35 +1,31 @@
 ---
-import { site } from '../data/site.js';
+import { foto } from '../data/foto.js';
+import { site, waSales } from '../data/site.js';
 ---
 <section id="beranda" class="hero">
-  <!-- Full-bleed background: crossfade slideshow over the field photos -->
-  <div class="hero-bg" data-parallax data-hero-slides>
-    <img class="is-active" src="/assets/teknisi1.jpeg" alt="Teknisi service AC industri CV Ayub Podo Rukun di Mojokerto" fetchpriority="high" decoding="async" />
-    <img src="/assets/unit1.jpeg" alt="Armada Ayub AC mengirim unit AC ke lokasi" loading="lazy" decoding="async" />
-    <img src="/assets/teknisi2.jpeg" alt="Tim teknisi memasang unit AC di dinding gedung industri" loading="lazy" decoding="async" />
-    <img src="/assets/unit2.jpeg" alt="Pengiriman unit AC Gree dengan armada Ayub AC" loading="lazy" decoding="async" />
-    <img src="/assets/teknisi3.jpeg" alt="Teknisi mengelas pipa tembaga pada kompresor" loading="lazy" decoding="async" />
-    <img src="/assets/teknisi7.jpeg" alt="Teknisi mengisi refrigeran dengan manifold gauge" loading="lazy" decoding="async" />
-  </div>
-  <div class="hero-scrim"></div>
-
-  <div class="wrap hero-inner">
-    <div class="hero-copy" data-reveal-group>
-      <div class="eyebrow"><span class="tick"></span><span class="mono">Sales · Service · Sparepart AC</span></div>
-      <h1>Service &amp; jual AC di Mojokerto untuk industri dan hunian.</h1>
-      <p class="sub">{site.name} melayani penjualan, pemasangan, servis, dan perawatan AC untuk fasilitas industri maupun rumah tinggal di Mojokerto dan sekitarnya. Dipercaya sejak {site.established} di Jawa Timur.</p>
+  <div class="hero-copy">
+    <h1>Jual, service, dan sewa AC di Mojokerto.</h1>
+    <div>
+      <p class="sub">Untuk rumah, kantor, dan pabrik di Jawa Timur sejak {site.established}.</p>
       <div class="actions">
-        <a class="btn btn-light" href="#kontak" data-magnetic>
-          Minta Penawaran
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="btn btn-ghost" href="#layanan">Lihat layanan kami →</a>
+        <a class="btn btn-light" href={waSales('Halo CV Ayub Podo Rukun, saya ingin minta penawaran AC.')} target="_blank" rel="noopener" data-magnetic>Minta penawaran</a>
+        <a class="btn btn-outline" href="#layanan">Lihat layanan</a>
       </div>
     </div>
-
-    <div class="hero-stats" data-reveal>
-      <div class="hs"><b>19+</b><span>Tahun pengalaman</span></div>
-      <div class="hs"><b>14+</b><span>Rekanan industri besar</span></div>
+  </div>
+  <div class="hero-ph">
+    <div class="hero-bg" data-parallax data-hero-slides>
+      <img class="is-active" {...foto('/assets/teknisi6.jpeg', '(max-width:860px) 90vw, 85vw')} alt="Tim teknisi CV Ayub Podo Rukun menguji komponen AC di workshop Mojokerto" fetchpriority="high" decoding="async" />
+      <img {...foto('/assets/unit1.jpeg', '(max-width:860px) 90vw, 85vw')} alt="Armada Ayub AC mengirim unit AC ke lokasi" loading="lazy" decoding="async" />
+      <img {...foto('/assets/teknisi2.jpeg', '(max-width:860px) 90vw, 85vw')} alt="Tim teknisi memasang unit AC di dinding gedung industri" loading="lazy" decoding="async" />
+      <img {...foto('/assets/unit2.jpeg', '(max-width:860px) 90vw, 85vw')} alt="Pengiriman unit AC Gree dengan armada Ayub AC" loading="lazy" decoding="async" />
+      <img {...foto('/assets/teknisi4.jpeg', '(max-width:860px) 90vw, 85vw')} alt="Teknisi memasang unit outdoor AC" loading="lazy" decoding="async" />
+      <img {...foto('/assets/teknisi7.jpeg', '(max-width:860px) 90vw, 85vw')} alt="Teknisi mengisi refrigeran dengan manifold gauge" loading="lazy" decoding="async" />
     </div>
+    <button class="hero-pause" type="button" aria-label="Jeda pergantian foto" aria-pressed="false" data-hero-pause hidden>
+      <svg class="pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+      <svg class="play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+    </button>
   </div>
 </section>
+<div class="hero-fade" aria-hidden="true"></div>

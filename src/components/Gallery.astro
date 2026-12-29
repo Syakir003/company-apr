@@ -1,27 +1,25 @@
 ---
+import { foto } from '../data/foto.js';
 import { gallery } from '../data/site.js';
+const chev = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 ---
-<section class="wrap section" style="padding-top:24px">
-  <div class="sec-head" style="margin-bottom:44px" data-reveal>
-    <div>
-      <div class="eyebrow"><span class="tick"></span><span class="mono">Dokumentasi</span></div>
-      <h2>Pekerjaan kami di lapangan.</h2>
-    </div>
-    <div class="right"><p>Sebagian dokumentasi penjualan, instalasi, dan perawatan AC oleh tim kami. Arahkan kursor (desktop) atau geser foto (mobile) untuk menelusurinya.</p></div>
-  </div>
-  <div class="docs-accordion" role="group" aria-label="Galeri dokumentasi pekerjaan" data-reveal>
-    {gallery.map((g, i) => (
-      <div
-        class={`doc-panel${i === 0 ? ' active' : ''}`}
-        role="button"
-        tabindex="0"
-        aria-pressed={i === 0 ? 'true' : 'false'}
-        aria-label={`${g.alt} — ketuk untuk melebarkan`}
-        data-doc
-      >
-        <img src={g.src} alt={g.alt} loading="lazy" />
-        <span class="doc-cap"><span class="doc-cap-t">{g.alt}</span></span>
+<section class="work section" data-rail-wrap data-spy="galeri">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <h2>Pekerjaan kami di lapangan</h2>
+      <div>
+        <p class="lead">Dokumentasi penjualan, instalasi, dan perawatan AC oleh tim kami.</p>
+        <a class="link" href="/galeri">Lihat semua foto</a>
+        <div class="rail-nav">
+          <button type="button" data-rail="-1" aria-label="Foto sebelumnya" set:html={chev('M15 5l-7 7 7 7')} />
+          <button type="button" data-rail="1" aria-label="Foto berikutnya" set:html={chev('M9 5l7 7-7 7')} />
+        </div>
       </div>
-    ))}
+    </div>
   </div>
+  <ul class="rail" tabindex="0" role="group" aria-label="Galeri dokumentasi pekerjaan, geser ke samping">
+    {gallery.map((g) => (
+      <li><figure><img {...foto(g.src, '(max-width:760px) 85vw, 560px')} alt={g.alt} width={g.w} height={g.h} loading="lazy" decoding="async" /><figcaption>{g.alt}</figcaption></figure></li>
+    ))}
+  </ul>
 </section>

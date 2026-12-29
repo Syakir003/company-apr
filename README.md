@@ -37,7 +37,13 @@ apr-website/
 ## Cara mengubah konten
 Buka **`src/data/site.js`** — ubah nama, telepon, alamat, daftar layanan, statistik,
 daftar rekanan, dan galeri di sana. Halaman otomatis ikut berubah.
-Untuk ganti foto: taruh file di `public/assets/` lalu sesuaikan nama di `site.js`.
+Untuk ganti foto: taruh file di `public/assets/` lalu sesuaikan nama di `site.js`,
+kemudian jalankan `npm run foto` supaya versi kecilnya untuk HP ikut dibuat.
+
+## Menambah artikel blog
+Buat file baru di `src/content/blog/`, mis. `tips-hemat-listrik-ac.md` (nama file = alamat halaman).
+Salin bagian atas (di antara `---`) dari artikel yang sudah ada, lalu ganti isinya.
+Daftar blog, artikel terkait, dan sitemap ikut diperbarui otomatis saat build.
 
 ## Fitur interaktif yang sudah aktif
 - Menu **hamburger** di layar HP

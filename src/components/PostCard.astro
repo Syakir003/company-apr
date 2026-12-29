@@ -1,0 +1,14 @@
+---
+import { foto } from '../data/foto.js';
+const { post } = Astro.props;
+const { title, description, date, image, imageAlt } = post.data;
+---
+<a class="post-card" href={`/blog/${post.slug}`}>
+  <div class="post-pic"><img {...foto(image, '(max-width:760px) 92vw, 50vw')} alt={imageAlt} loading="lazy" decoding="async" /></div>
+  <div class="post-txt">
+    <time datetime={date.toISOString().slice(0, 10)}>{date.toLocaleDateString('id-ID', { dateStyle: 'long', timeZone: 'UTC' })}</time>
+    <h3>{title}</h3>
+    <p>{description}</p>
+    <span>Baca artikel</span>
+  </div>
+</a>

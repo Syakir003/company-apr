@@ -1,81 +1,86 @@
 ---
-import { site } from '../data/site.js';
+import { foto } from '../data/foto.js';
+import { getCollection } from 'astro:content';
+import PostCard from './PostCard.astro';
+import { site, waSales } from '../data/site.js';
 
 const { service } = Astro.props;
-const waLink = `https://wa.me/${site.waNumber}?text=${encodeURIComponent(`Halo CV Ayub Podo Rukun, saya ingin bertanya tentang ${service.title}.`)}`;
-const checkIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
-const arrowIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>`;
-const chevronIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`;
+const posts = await getCollection('blog', (p) => p.data.service === service.slug);
+const waLink = waSales(`Halo CV Ayub Podo Rukun, saya ingin bertanya tentang ${service.title}.`);
+const tel = `tel:${site.hp.replace(/\s/g, '')}`;
+const nama = service.title.toLowerCase().replace(/\bac\b/g, 'AC');
+const checkIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+const chevronIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`;
 ---
 
-<section class="svc-hero">
-  <div class="svc-hero-bg" data-parallax>
-    <img src={service.photo} alt={service.title} />
-  </div>
-  <div class="svc-hero-scrim"></div>
-  <div class="wrap svc-hero-inner">
-    <a class="back" href="/#layanan">← Kembali ke Layanan</a>
-    <div data-reveal>
-      <div class="eyebrow"><span class="tick"></span><span class="mono">{service.n}. {service.title}</span></div>
-      <h1>{service.title}</h1>
-      <p class="lead">{service.tagline}</p>
-      <div class="info">
-        <span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          Respon cepat
-        </span>
-        <span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          Bergaransi
-        </span>
-        <span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          Teknisi bersertifikat
-        </span>
-        <span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          Area Mojokerto & sekitarnya
-        </span>
-      </div>
-      <a class="btn btn-light" href={waLink} target="_blank" rel="noopener">Konsultasi Gratis →</a>
+<section class="hero svc-hero">
+  <div class="hero-copy">
+    <div>
+      <a class="back" href="/#layanan">Kembali ke layanan</a>
+      <h1>{service.h1}</h1>
+    </div>
+    <div>
+      <p class="sub">{service.tagline}</p>
+      <div class="actions"><a class="btn btn-light" href={waLink} target="_blank" rel="noopener">Konsultasi gratis</a></div>
     </div>
   </div>
+  <div class="hero-ph">
+    <div class="hero-bg" data-parallax><img {...foto(service.photo, '(max-width:860px) 90vw, 85vw')} alt={service.title} fetchpriority="high" /></div>
+  </div>
 </section>
+<div class="hero-fade" aria-hidden="true"></div>
+
+<div class="wrap">
+  <ul class="info">
+    <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Respon cepat</li>
+    <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Bergaransi</li>
+    <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Teknisi bersertifikat</li>
+    <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Area Mojokerto dan sekitarnya</li>
+  </ul>
+</div>
 
 <div class="svc-body">
   <div class="wrap">
-    <div class="sec" data-reveal>
-      <h2>Tentang Layanan Ini</h2>
-      <p>Informasi lengkap seputar {service.title.toLowerCase()} dari CV Ayub Podo Rukun.</p>
+    <div class="sec" data-reveal><div class="split">
+      <div>
+      <h2>Tentang layanan ini</h2>
+      <p>Informasi lengkap seputar {nama} dari CV Ayub Podo Rukun.</p>
+      </div>
       <div class="desc-grid">
         <p>{service.longDesc}</p>
         <p>{service.longDesc2}</p>
       </div>
-    </div>
+    </div></div>
 
-    <div class="sec" data-reveal>
-      <h2>Yang Kami Tawarkan</h2>
-      <p>Berikut adalah layanan dan fasilitas yang termasuk dalam {service.title.toLowerCase()}.</p>
+    <div class="sec" data-reveal><div class="split">
+      <div>
+      <h2>Yang kami tawarkan</h2>
+      <p>Berikut adalah layanan dan fasilitas yang termasuk dalam {nama}.</p>
+      </div>
       <ul class="feature-grid">
         {service.features.map((f) => (
           <li set:html={`${checkIcon} ${f}`} />
         ))}
       </ul>
-    </div>
+    </div></div>
 
-    <div class="sec" data-reveal>
-      <h2>Cocok Untuk</h2>
+    <div class="sec" data-reveal><div class="split">
+      <div>
+      <h2>Cocok untuk</h2>
       <p>Layanan ini dirancang untuk memenuhi kebutuhan berbagai segmen pelanggan.</p>
+      </div>
       <ul class="srv-suitable">
         {service.suitableFor.map((s) => (
-          <li set:html={`${arrowIcon} ${s}`} />
+          <li>{s}</li>
         ))}
       </ul>
-    </div>
+    </div></div>
 
-    <div class="sec" data-reveal>
-      <h2>Tanya Jawab</h2>
-      <p>Pertanyaan yang sering diajukan tentang {service.title.toLowerCase()}.</p>
+    <div class="sec" data-reveal><div class="split">
+      <div>
+      <h2>Tanya jawab</h2>
+      <p>Pertanyaan yang sering diajukan tentang {nama}.</p>
+      </div>
       <div class="svc-faq">
         {service.faq.map((item) => (
           <details>
@@ -84,16 +89,21 @@ const chevronIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" 
           </details>
         ))}
       </div>
-    </div>
+    </div></div>
+
+    {posts.length > 0 && (
+      <div class="sec" data-reveal>
+        <h2 class="post-more">Artikel terkait</h2>
+        <div class="post-grid">{posts.map((post) => <PostCard post={post} />)}</div>
+      </div>
+    )}
 
     <div class="svc-cta" data-reveal>
-      <div>
-        <h2>Siap menggunakan layanan kami?</h2>
-        <p>Hubungi kami sekarang untuk konsultasi gratis dan penawaran terbaik. Tim kami siap membantu Anda.</p>
-      </div>
-      <div class="b">
+      <h2>Siap menggunakan layanan kami?</h2>
+      <p>Hubungi kami untuk konsultasi gratis dan penawaran. Tim kami siap membantu Anda.</p>
+      <div class="actions">
         <a class="btn btn-light" href={waLink} target="_blank" rel="noopener">Chat WhatsApp</a>
-        <a class="btn btn-outline" href={waLink} target="_blank" rel="noopener">Hubungi Kami</a>
+        <a class="btn btn-outline" href={tel}>{site.hp}</a>
       </div>
     </div>
   </div>

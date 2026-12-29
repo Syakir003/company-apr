@@ -1,9 +1,9 @@
-// Hero crossfade slideshow over the field photos that aren't in the gallery.
-// Auto-advances with a slow fade (CSS handles the crossfade + ken-burns);
+// Hero crossfade slideshow over the field photos.
+// Auto-advances with a slow fade (CSS handles the crossfade);
 // pauses while the tab is hidden. Disabled for prefers-reduced-motion — the
 // first slide simply stays shown. Vanilla, no dependencies.
 
-const INTERVAL = 4500; // ms each slide stays before crossfading to the next
+const INTERVAL = 6000; // ms each slide stays before crossfading to the next
 
 export function initHeroSlideshow() {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -27,8 +27,19 @@ export function initHeroSlideshow() {
 
   // Be polite: don't cycle in the background.
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stop(); else start();
+    if (document.hidden) stop(); else if (!paused) start();
   });
+
+  let paused = false;
+  const btn = document.querySelector('[data-hero-pause]');
+  if (btn) {
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      paused = !paused;
+      btn.setAttribute('aria-pressed', String(paused));
+      if (paused) stop(); else start();
+    });
+  }
 
   start();
 }
